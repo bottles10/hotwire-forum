@@ -5,11 +5,5 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable, :trackable
 
-  validates :username, presence: true, uniqueness: true
-
-  before_validation :titleize_username
-
-  def titleize_username
-    self.username = username.titleize
-  end
+  validates :username, presence: true, uniqueness: { case_sensitive: false }
 end
