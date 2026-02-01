@@ -2,7 +2,11 @@
     <h2 class="font-medium text-2xl"><%= discussion.name %></h2>
     Pinned: <%= discussion.pinned%> | Closed: <%= discussion.closed %>
 
-    <div>
-        <%= link_to "Edit", edit_discussion_path(discussion), class: "py-1 px-3 text-xs hover:text-purple-600 border border-gray-300 hover:border-purple-300 rounded" %>
+    <div class="flex space-x-2">
+        <%= link_to "Edit", edit_discussion_path(discussion), 
+            class: "py-1 px-3 text-xs hover:text-purple-600 border border-gray-300 hover:border-purple-300 rounded" %>
+        <span>|</span>
+        <%= button_to "Delete", discussion, method: :delete, data: {turbo_confirm: "Are you sure?.. This cannot be undone."}, 
+            class: "py-1 px-3 text-xs hover:text-purple-600 border border-gray-300 hover:border-purple-300 rounded cursor-pointer" %>
     </div>
 </div>
