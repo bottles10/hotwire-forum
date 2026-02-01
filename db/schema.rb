@@ -10,9 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_01_174340) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_01_195444) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "discussions", force: :cascade do |t|
+    t.boolean "closed", default: false
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.boolean "pinned", default: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_discussions_on_user_id"
+  end
 
   create_table "users", force: :cascade do |t|
     t.boolean "admin", default: false
@@ -34,4 +44,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_01_174340) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["username"], name: "index_users_on_username", unique: true
   end
+
+  add_foreign_key "discussions", "users"
 end
