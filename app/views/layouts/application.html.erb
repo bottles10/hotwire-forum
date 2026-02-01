@@ -24,7 +24,10 @@
   </head>
 
   <body>
-    <main class="max-w-7xl mx-auto mt-28 px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col">
+    <header class="sticky top-0 h-20">
+      <%= render "layouts/shared/nav" %>
+    </header>
+    <main class="max-w-7xl mx-auto mt-10 px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col">
       <%= yield %>
     </main>
   </body>
