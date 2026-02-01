@@ -1,6 +1,9 @@
 <nav class="w-full backdrop-blur-md border-b border-b-gray-200 shadow-sm">
     <div class="max-w-7xl py-3 px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between">
-        <h1><%= link_to "Hotwire Forum", root_path %></h1>
+        <div class="flex items-center space-x-4">
+            <h1><%= link_to "Hotwire Forum", root_path %></h1>
+            <span class="font-medium text-sm text-gray-500"><%= link_to "Discussions", discussions_path %></span>
+        </div>
     
         <% if user_signed_in? %>
             <div class="flex items-center space-x-4">

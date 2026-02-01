@@ -2,9 +2,5 @@
 
 
 @utility btn {
-    @apply inline-block py-2 px-4 border rounded;
-  }
-
-@utility btn-cancel {
     @apply inline-block py-2 px-4 border rounded cursor-pointer;
   }

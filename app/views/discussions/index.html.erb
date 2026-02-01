@@ -1,0 +1,10 @@
+<div class="md:flex items-center justify-between">
+    <h1 class="text-4xl">Discussions</h1>
+    <%= link_to "New Discussion", root_path, class: "btn text-purple-100 bg-purple-500 hover:purple-600" %>
+</div>
+
+<div class="mt-4 flex flex-col">
+    <div id="discussions" class="space-y-2">
+        <%= render @discussions %>
+    </div>
+</div>
