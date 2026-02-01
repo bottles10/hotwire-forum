@@ -24,8 +24,9 @@
   </head>
 
   <body>
-    <header class="sticky top-0 h-20">
+    <header class="sticky top-0 h-20 ">
       <%= render "layouts/shared/nav" %>
+      <%= render "layouts/shared/flash_messages" %>
     </header>
     <main class="max-w-7xl mx-auto mt-10 px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col">
       <%= yield %>
