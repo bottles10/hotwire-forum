@@ -4,3 +4,7 @@
 @utility btn {
     @apply inline-block py-2 px-4 border rounded cursor-pointer;
   }
+
+@utility form-control {
+  @apply inline-block py-2 px-3 border border-gray-300 focus:border-none rounded outline-none focus:ring-1 focus:ring-purple-600;
+}

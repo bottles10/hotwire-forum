@@ -1,0 +1,32 @@
+<%= form_with(model: discussion) do |form| %>
+    <% if discussion.errors.any? %>
+        <div id="error_explanation" class="mb-3 border border-red-300">
+            <h2 class="p-2 text-red-50 bg-red-500"><%= pluralize(discussion.errors.count, "error") %> prohibited this discussion from being saved:</h2>
+            <ul class="p-2 list-disc list-inside">
+                <% discussion.errors.full_messages.each do |msg| %>
+                    <li class="text-sm text-red-400"><%= msg %></li>
+                <% end %>
+            </ul>
+        </div>
+    <% end %>
+    <div class="space-y-3">
+        <div>
+            <%= form.label :name, class: "block" %>
+            <%= form.text_field :name, placeholder: "How do I...?", class: "form-control w-full" %>
+        </div>
+
+        <div class="space-x-2">
+            <%= form.label :pinned %>
+            <%= form.check_box :pinned %>
+        </div>
+
+        <div class="space-x-2">
+            <%= form.label :closed %>
+            <%= form.check_box :closed %>
+        </div>
+
+        <div>
+            <%= form.submit class: "btn text-purple-100 bg-purple-500 hover:purple-600 transform hover:scale-105 transition-transform duration-300" %>
+        </div>
+    </div>
+<% end %>
