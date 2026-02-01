@@ -8,3 +8,8 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+ turbo-frame {
+    display: block;
+    border: 1px solid indigo;
+ }

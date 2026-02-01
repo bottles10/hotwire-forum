@@ -1,4 +1,7 @@
 <div class="max-w-4xl space-y-4">
     <h1 class="font-medium text-4xl">Edit Discussion</h1>
+    <%= turbo_frame_tag dom_id(@discussion) do %>
     <%= render "form", discussion: @discussion %>
+    <%= link_to "Cancel", @discussion, class: "btn mt-3 transform hover:scale-105 transition-tranform duration-300" %>
+    <% end %>
 </div>
