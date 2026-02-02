@@ -54,6 +54,6 @@ class DiscussionsController < ApplicationController
   end
 
   def discussion_params
-    params.expect(discussion: [ :name, :pinned, :closed, posts_attributes: :body ])
+    params.expect(discussion: [ :name, :pinned, :closed, :category_id, posts_attributes: :body ])
   end
 end

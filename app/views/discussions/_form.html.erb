@@ -6,6 +6,12 @@
             <%= form.text_field :name, placeholder: "How do I...?", class: "form-control w-full" %>
         </div>
 
+        <div>
+            <%= form.label :category_id, "Choose a Category", class: "block" %>
+            <%= form.collection_select :category_id, Category.sorted, :id, :name, {include_blank: "Pick a Category..."},
+                 {autofocus: false, class: "form-control w-full"} %>
+        </div>
+
         <div class="space-x-2">
             <%= form.label :pinned %>
             <%= form.check_box :pinned %>
