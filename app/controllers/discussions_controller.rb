@@ -3,7 +3,7 @@ class DiscussionsController < ApplicationController
   before_action :set_discussion, only: %i[ show edit update destroy ]
 
   def index
-    @discussions = Discussion.order(updated_at: :desc)
+    @discussions = Discussion.includes(:category).order(updated_at: :desc)
   end
 
   def show

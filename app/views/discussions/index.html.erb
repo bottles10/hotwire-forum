@@ -5,8 +5,17 @@
     <%= link_to "New Discussion", new_discussion_path, class: "btn text-purple-100 bg-purple-500 hover:purple-600" %>
 </div>
 
-<div class="mt-4 flex flex-col">
-    <div id="discussions" class="space-y-2">
-        <%= render @discussions %>
+<div class="grid grid-cols-8 gap-8">
+    <div class="col-span-2 lg:col-span-1 mt-4">
+        <%= turbo_stream_from "categories" %>
+        <h5>Categories</h5>
+        <div id="categories" class="space-y-2">
+            <%= render partial: "categories/category", collection: Category.sorted %>
+        </div>
     </div>
+        <div class="col-span-6 mt-4 flex flex-col">
+            <div id="discussions" class="space-y-2">
+                <%= render @discussions %>
+            </div>
+        </div>
 </div>
