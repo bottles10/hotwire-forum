@@ -6,7 +6,7 @@
         <%= link_to "Edit", edit_discussion_path(discussion), 
             class: "py-1 px-3 font-semibold text-xs hover:text-purple-600 border border-gray-300 hover:border-purple-300 rounded" 
         %>
-        <span>|</span>
+        <span class="text-gray-300">|</span>
         <%= button_to "Delete", discussion, method: :delete, data: {turbo_confirm: "Are you sure?.. This cannot be undone."}, 
             class: "py-1 px-3 font-semibold text-xs hover:text-purple-600 border border-gray-300 hover:border-purple-300 rounded cursor-pointer" 
         %>
