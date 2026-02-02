@@ -1,0 +1,18 @@
+<%= turbo_frame_tag "#{dom_id(post)}_form", target: "_top" do %>
+    <%= form_with(model: [ post.discussion, post ]) do |form| %>
+        <%= render "layouts/shared/error_explanation", model_name: post %>
+
+        <div class="space-y-3">
+            <div>
+                <%= form.label :body, class: "hidden" %>
+                <%= form.rich_text_area :body, placeholder: "Add your comment...", autofocus: true %>
+            </div>
+
+            <div>
+                <%= form.submit class: "btn text-purple-100 bg-purple-500 hover:purple-600 
+                                        transform hover:scale-105 transition-transform duration-300" 
+                %>
+            </div>
+        </div>
+    <% end %>
+<% end %>
