@@ -16,6 +16,14 @@
             <%= form.check_box :closed %>
         </div>
 
+        <% if discussion.new_record? %>
+            <div>
+                <%= form.fields_for :posts do |form| %>
+                    <%= form.rich_text_area :body, placeholder: "Kickoff the discussion..."  %>
+                <% end%>
+            </div>
+        <% end %>
+
         <div>
             <%= form.submit class: "btn text-purple-100 bg-purple-500 hover:purple-600 transform hover:scale-105 transition-transform duration-300" %>
         </div>

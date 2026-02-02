@@ -11,6 +11,7 @@ class DiscussionsController < ApplicationController
 
   def new
     @discussion = Discussion.new
+    @discussion.posts.new
   end
 
   def create
@@ -51,6 +52,6 @@ class DiscussionsController < ApplicationController
   end
 
   def discussion_params
-    params.expect(discussion: [ :name, :pinned, :closed ])
+    params.expect(discussion: [ :name, :pinned, :closed, posts_attributes: :body ])
   end
 end
