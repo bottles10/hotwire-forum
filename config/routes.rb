@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   devise_for :users
   resources :discussions do
-    resources :posts, only: [ :create ], module: :discussions
+    resources :posts, only: %i[ show create edit update ], module: :discussions
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
