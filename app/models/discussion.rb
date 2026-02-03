@@ -10,6 +10,7 @@ class Discussion < ApplicationRecord
   # discussion.category_name
   delegate :name, prefix: :category, to: :category, allow_nil: true
 
+  scope :pinned_first, -> { order(pinned: :desc, updated_at: :desc) }
 
   # broadcasts @discussion
   after_create_commit -> { broadcast_prepend_to "discussions" }

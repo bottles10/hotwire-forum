@@ -3,7 +3,7 @@ class DiscussionsController < ApplicationController
   before_action :set_discussion, only: %i[ show edit update destroy ]
 
   def index
-    @discussions = Discussion.includes(:category).order(updated_at: :desc)
+    @discussions = Discussion.includes(:category).pinned_first
   end
 
   def show
@@ -51,6 +51,7 @@ class DiscussionsController < ApplicationController
           new_category.reload.broadcast_replace_to("categories")
         end
 
+        # for post form to open or close in realtime
         if @discussion.saved_change_to_closed?
           @discussion.broadcast_action_to(
             @discussion,
