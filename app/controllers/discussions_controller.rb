@@ -7,7 +7,7 @@ class DiscussionsController < ApplicationController
   end
 
   def show
-    @posts = @discussion.posts.includes([ :rich_text_body ]).includes(:user).order(created_at: :asc)
+    @posts = @discussion.posts.includes(:user, :rich_text_body).order(created_at: :asc)
     @new_post = @discussion.posts.new
   end
 
