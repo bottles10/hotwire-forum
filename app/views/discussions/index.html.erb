@@ -21,6 +21,7 @@
             <% if @category %>
               <h4 class="mb-6 font-serif font-medium text-xl">Viewing discussions in <%= @category.name %></h4>
             <% end %>
+            <%== @pagy.series_nav %>
             <div id="discussions" class="space-y-2">
                 <% if @discussions.any? %>
                     <%= render partial: "discussions/discussion", collection: @discussions %>
