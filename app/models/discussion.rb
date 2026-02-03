@@ -16,6 +16,8 @@ class Discussion < ApplicationRecord
   after_update_commit -> { broadcast_replace_to "discussions" }
   after_destroy_commit -> { broadcast_remove_to "discussions" }
 
+  broadcasts_to :category, inserts_by: :prepend
+
   # broadcasts categories for discussions_count
   # after_update_commit -> { broadcast_replace_to "categories" }
 

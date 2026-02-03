@@ -1,5 +1,7 @@
 <div id="<%= dom_id category %>" class="flex items-start justify-between space-x-5">
-  <h4> <%= category.name %></h4>
+  <h4 class="text-purple-400 hover:text-purple-500 transform hover:scale-105">
+    <%= link_to category.name, category_discussions_path(category)%>
+  </h4>
   <div class="w-5 h-5 self-center text-white bg-gray-500 rounded-full flex flex-col justify-center items-center ">
     <span class="text-xs">
       <%= category.discussions_count %>

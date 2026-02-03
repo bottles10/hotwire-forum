@@ -1,4 +1,8 @@
-<%= turbo_stream_from "discussions" %>
+<% if @category.present? %>
+    <%= turbo_stream_from @category %>
+<% else %>
+    <%= turbo_stream_from "discussions" %>
+<% end %>
 
 <div class="md:flex items-center justify-between">
     <h1 class="text-4xl">Discussions</h1>
@@ -14,8 +18,22 @@
         </div>
     </div>
         <div class="col-span-6 mt-4 flex flex-col">
+            <% if @category %>
+              <h4 class="mb-6 font-serif font-medium text-xl">Viewing discussions in <%= @category.name %></h4>
+            <% end %>
             <div id="discussions" class="space-y-2">
-                <%= render @discussions %>
+                <% if @discussions.any? %>
+                    <%= render partial: "discussions/discussion", collection: @discussions %>
+                <% else %>
+                    <div>
+                        <p class="mb-1 text-2xl font-semibold">No discussions yet.. 
+                            <pre class="mb-6 text-sm text-gray-600">Kickoff with a new Discussion..?</pre>
+                        </p>
+                        <%= link_to "New Discussion", new_discussion_path, 
+                            class: "btn text-purple-100 bg-purple-500 hover:purple-600 transform animate-bounce" 
+                        %>
+                    </div>
+                <% end %>
             </div>
         </div>
 </div>
