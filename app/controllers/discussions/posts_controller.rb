@@ -5,6 +5,7 @@ module Discussions
     before_action :set_post, only: %i[ show edit update destroy ]
 
     def show
+      # sleep 2
     end
 
     def create

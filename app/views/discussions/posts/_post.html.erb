@@ -2,24 +2,35 @@
     <div class="mb-4 border border-gray-300 rounded">
         <div class="mb-3 p-3">
             <%= render partial: "discussions/posts/header", locals: {post: post} %>
-            <p class="pt-3 text-xs"><%= post.body %></p>
+            <p class="mt-4 pt-3 text-xs"><%= post.body %></p>
         </div>
+
+        <% if action_name.nil? %>
+            <%# lazy load actions/controls because its being broadcasted %>
+            <%= turbo_frame_tag "post_actions", src: discussion_post_path(post.discussion, post) do %>
+                <div class="py-1 px-3 flex items-center bg-purple-50 border-t border-t-gray-300 space-x-2"></div>
+            <% end %>
+        <% else %>  
+            <%= turbo_frame_tag "post_actions" do %>
+                <% if Current.user == post.user || Current.user.admin? %>
+                    <div class="py-1 px-3 flex items-center bg-purple-50 border-t border-t-gray-300 space-x-2">
+                        <%= link_to "Edit", edit_discussion_post_path(post.discussion, post),
+                            data: { turbo_frame: dom_id(post) },
+                            class: "py-1 px-3 font-semibold text-xs hover:text-purple-600 border 
+                                    border-gray-300 hover:border-purple-300 rounded"
+                        %>
         
-        <div class="py-1 px-3 flex items-center bg-purple-50 border-t border-t-gray-300 space-x-2">
-            <%= link_to "Edit", edit_discussion_post_path(post.discussion, post),
-                data: { turbo_frame: dom_id(post) },
-                class: "py-1 px-3 font-semibold text-xs hover:text-purple-600 border 
-                        border-gray-300 hover:border-purple-300 rounded"
-            %>
-
-            <span class="text-gray-300">|</span>
-
-            <%= button_to "Delete", discussion_post_path(post.discussion, post),
-                method: :delete,
-                data: { turbo_confirm: "Are you sure?"},
-                class: "py-1 px-3 font-semibold text-xs hover:text-purple-600 border 
-                        border-gray-300 hover:border-purple-300 rounded cursor-pointer"
-            %>
-        </div>
+                        <span class="text-gray-300">|</span>
+        
+                        <%= button_to "Delete", discussion_post_path(post.discussion, post),
+                            method: :delete,
+                            data: { turbo_confirm: "Are you sure?"},
+                            class: "py-1 px-3 font-semibold text-xs hover:text-purple-600 border 
+                                    border-gray-300 hover:border-purple-300 rounded cursor-pointer"
+                        %>
+                    </div>
+                <% end %>          
+            <% end %>
+        <% end %>
     </div>
 <% end %>
