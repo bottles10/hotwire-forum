@@ -3,7 +3,7 @@ class DiscussionsController < ApplicationController
   before_action :set_discussion, only: %i[ show edit update destroy ]
 
   def index
-    @pagy, @discussions = pagy(:offset, Discussion.includes(:category).pinned_first, limit: 1)
+    @pagy, @discussions = pagy(:offset, Discussion.includes(:category).pinned_first)
   end
 
   def show
