@@ -3,6 +3,7 @@ module Discussions
     before_action :authenticate_user!
     before_action :set_discussion
     before_action :set_post, only: %i[ show edit update destroy ]
+    before_action :allow_only_post_user, only: %i[ edit update destroy ]
 
     def show
       # sleep 2
@@ -37,12 +38,18 @@ module Discussions
 
     def destroy
       @post.destroy!
-      
-
+  
       redirect_to @post.discussion, notice: "Post successgullt deleted!"
     end
 
     private
+
+    def allow_only_post_user
+      @post = @discussion.posts.find(params.expect(:id))
+      unless Current.user == @post.user || Current.user.admin
+        redirect_to @post.discussion, alert: "You are not allowed on this post!"
+      end
+    end
 
     def set_discussion
       @discussion = Discussion.find(params.expect(:discussion_id))
