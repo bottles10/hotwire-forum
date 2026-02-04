@@ -9,6 +9,12 @@ Rails.application.routes.draw do
 
     resources :notifications, only: %i[ index create ], module: :discussions
   end
+
+  resources :notifications, only: :index do
+    collection do
+      post "mark_as_read", to: "notifications#read_all", as: :read
+    end
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

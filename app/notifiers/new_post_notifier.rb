@@ -26,17 +26,21 @@ class NewPostNotifier < ApplicationNotifier
   #   "new Post in: #{params[:foo]}"
   # end
   #
-  def message(recipient)
-    "new Post in: #{params[:post].discussion.name}"
-  end
+  # def message(recipient)
+  #   "new Post in: #{params[:post].discussion.name}"
+  # end
 
-  def url
-    discussion_path(params[:post].discussion)
-  end
+  # def url
+  #   discussion_path(params[:post].discussion)
+  # end
 
   notification_methods do
     def message
-      "This is #{recipient.username}'s foo: #{ params[:foo] }"
+      "#{record.discussion.name}"
+    end
+
+    def url
+      discussion_path(record.discussion)
     end
   end
 

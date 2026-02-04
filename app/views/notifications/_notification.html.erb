@@ -1,0 +1,7 @@
+<div id="<%= dom_id(notification)%>" class="my-2 flex items-center space-x-2 ">
+    <% noticed_notification = notification %>
+    <h4>New Post in: </h4>
+    <span class="text-purple-400 hover:text-purple-500 hover:underline hover:underline-offset-4"><%= link_to noticed_notification.message, noticed_notification.url %></span>
+    <span class="text-gray-300">|</span>
+    <span class=" text-sm text-gray-400 "><%= notification.created_at.strftime("%B %d, %Y at %I:%M %p") %></span>
+</div>
