@@ -2,7 +2,7 @@
 
 <p><%= discussion.subscribed_reason(user) %></p>
 <% if discussion.subscribed?(user) %>
-  <%= link_to "Unscribscribe", root_path %>
+  <%= button_to "Unscribscribe", discussion_notifications_path(discussion), method: :post, class: "btn text-purple-100 bg-purple-500 hover:bg-purple-600 transform hover:scale-105 transition-all duration-300" %>
 <% else %>
-  <%= link_to "Subscribe", root_path %>
+  <%= button_to "Subscribe", discussion_notifications_path(discussion), method: :post, class: "btn text-purple-100 bg-purple-500 hover:bg-purple-600 transform hover:scale-105 transition-all duration-300" %>
 <% end %>
