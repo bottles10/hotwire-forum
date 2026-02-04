@@ -3,11 +3,15 @@
     <%= render partial: "header", locals: {discussion: @discussion} %>
 </div>
 
-<div id="posts">
-    <%= render partial: "discussions/posts/post", collection: @posts %>
-</div>
+<%= render partial: "discussions/posts/post", collection: @posts %>
 
-<hr class="my-4">
+<% if @pagy.page == @pagy.last %>
+    <div id="posts"></div>
+<% end %>
+
+<hr class="my-4 text-gray-300">
+<%== @pagy.series_nav %>
+<hr class="my-4 text-gray-300">
 
 <div id="<%= dom_id(@new_post)%>" class="">
     <%= render "discussions/posts/form", post: @new_post %>
