@@ -13,6 +13,10 @@
                     <%= form.rich_text_area :body, placeholder: "Add your comment...", autofocus: true %>
                 </div>
 
+                <% if local_assigns[:redirect] %>
+                    <%= form.hidden_field :redirect, value: true %>
+                <% end %>
+
                 <div>
                     <%= form.submit class: "btn text-purple-100 bg-purple-500 hover:purple-600 
                                             transform hover:scale-105 transition-transform duration-300" 

@@ -14,5 +14,5 @@
 <hr class="my-4 text-gray-300">
 
 <div id="<%= dom_id(@new_post)%>" class="">
-    <%= render "discussions/posts/form", post: @new_post %>
+    <%= render "discussions/posts/form", post: @new_post, redirect: @pagy.page != @pagy.last %>
 </div>
