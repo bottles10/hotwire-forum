@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_02_201424) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_04_013317) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -59,6 +59,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_02_201424) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "discussion_subscriptions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "discussion_id", null: false
+    t.string "subscription_type"
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["discussion_id"], name: "index_discussion_subscriptions_on_discussion_id"
+    t.index ["user_id"], name: "index_discussion_subscriptions_on_user_id"
+  end
+
   create_table "discussions", force: :cascade do |t|
     t.bigint "category_id"
     t.boolean "closed", default: false
@@ -103,6 +113,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_02_201424) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "discussion_subscriptions", "discussions"
+  add_foreign_key "discussion_subscriptions", "users"
   add_foreign_key "discussions", "users"
   add_foreign_key "posts", "discussions"
   add_foreign_key "posts", "users"
