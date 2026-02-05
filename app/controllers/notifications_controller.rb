@@ -2,7 +2,7 @@ class NotificationsController < ApplicationController
   before_action :authenticate_user!
   def index
     @notifications = Current.user.notifications.includes(event: :record).newest_first.unread
-    @previous_notifications = Current.user.notifications.includes(:event).newest_first.read
+    @previous_notifications = Current.user.notifications.includes(event: :record).newest_first.read
   end
 
   def read_all
