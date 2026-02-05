@@ -20,7 +20,7 @@ class NewPostNotifier < ApplicationNotifier
 
   # Add required params
   #
-  required_param :post
+  # required_param :post
 
   # def message(recipient)
   #   "new Post in: #{params[:foo]}"

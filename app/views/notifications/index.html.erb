@@ -14,5 +14,7 @@
   <div class="mb-3">No new notifications</div>
 <% end %>
 
-<h4 class="mt-3 font-medium text-2xl">Previously Seen</h4>
-<%= render partial: "notification", collection: @previous_notifications %>
+<% if @previous_notifications.any? %>
+  <h4 class="mt-3 font-medium text-2xl">Previously Seen</h4>
+  <%= render partial: "notification", collection: @previous_notifications %>
+<% end %>

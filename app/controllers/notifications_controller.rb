@@ -6,7 +6,7 @@ class NotificationsController < ApplicationController
   end
 
   def read_all
-    Current.user.notifications.mark_as_read!
-    redirect_to notifications_path, notice: "Marked all ad read"
+    Current.user.notifications.mark_as_read
+    redirect_to notifications_path, notice: "Marked all as read"
   end
 end
