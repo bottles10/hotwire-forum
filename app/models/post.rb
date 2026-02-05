@@ -2,6 +2,7 @@ class Post < ApplicationRecord
   belongs_to :discussion, counter_cache: true, touch: true
   belongs_to :user, default: -> { Current.user }
   has_rich_text :body
+  has_many :noticed_events, as: :record, dependent: :destroy, class_name: "Noticed::Event"
   has_many :notification_mentions, as: :record, dependent: :destroy, class_name: "Noticed::Event"
 
   validates :body, presence: true

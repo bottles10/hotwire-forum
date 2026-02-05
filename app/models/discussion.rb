@@ -5,9 +5,9 @@ class Discussion < ApplicationRecord
   has_many :users, through: :posts
   has_many :discussion_subscriptions, dependent: :destroy
   has_many :optin_subscribers, -> { where(discussion_subscriptions: { subscription_type: :optin }) },
-    through: :discussion_subscriptions, source: :users
+    through: :discussion_subscriptions, source: :user
   has_many :optout_subscribers, -> { where(discussion_subscriptions: { subscription_type: :optout }) },
-    through: :discussion_subsciptions, source: :users
+    through: :discussion_subscriptions, source: :user
 
   validates :name, presence: true
 
@@ -33,7 +33,7 @@ class Discussion < ApplicationRecord
   end
 
   def subscribed_users
-    (users + optin_subscribers).uniq - optin_subscribers
+    (users + optin_subscribers).uniq - optout_subscribers
   end
 
   def subscription_for(user)

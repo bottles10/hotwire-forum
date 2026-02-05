@@ -5,10 +5,16 @@
 class NewPostNotifier < ApplicationNotifier
   # Add your delivery methods
   #
-  # deliver_by :email do |config|
-  #   config.mailer = "UserMailer"
-  #   config.method = "new_post"
-  # end
+  deliver_by :email do |config|
+    config.mailer = "UserMailer"
+    config.method = "new_post_notifier"
+    config.params = -> {
+    {
+      user: recipient,
+      post: record
+    }
+  }
+  end
   #
   # bulk_deliver_by :slack do |config|
   #   config.url = -> { Rails.application.credentials.slack_webhook_url }
@@ -20,7 +26,7 @@ class NewPostNotifier < ApplicationNotifier
 
   # Add required params
   #
-  # required_param :post
+  # required_param :record
 
   # def message(recipient)
   #   "new Post in: #{params[:foo]}"

@@ -14,6 +14,8 @@ module Discussions
 
       respond_to do |format|
         if @post.save
+          send_post_notification!(@post)
+
           if params.dig("post", "redirect").present?
             @pagy, @posts = pagy(@discussion.posts.order(created_at: :desc))
             format.html { redirect_to discussion_path(@discussion, page: @pagy.last), notice: "Post successfully created!" }
@@ -44,11 +46,17 @@ module Discussions
 
     def destroy
       @post.destroy!
-  
+
       redirect_to @post.discussion, notice: "Post successgullt deleted!"
     end
 
     private
+
+    def send_post_notification!(post)
+      post_subscribers = post.discussion.subscribed_users - [ post.user ]
+      Rails.logger.info "******* Notifying users: #{post_subscribers.map(&:email)}"
+      NewPostNotifier.with(record: post).deliver(post_subscribers)
+    end
 
     def allow_only_post_user
       @post = @discussion.posts.find(params.expect(:id))
