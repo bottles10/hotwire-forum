@@ -64,6 +64,6 @@ group :development do
 end
 
 gem "devise", "~> 5.0"
-gem "pagy", "~> 43.2"
+gem "pagy", "~> 43.3"
 
 gem "noticed", "~> 3.0"
